@@ -1,0 +1,18 @@
+version: "3.8"  # 建议固定版本，避免兼容问题
+services:
+  api:
+    build:
+      context: ../
+      dockerfile: ./docker/Dockerfile
+    container_name: E-Commerce-Robot
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/app/logs
+    # 可选：指定容器内工作目录，对应gunicorn启动路径
+    working_dir: /app
+    # depends_on:p
+    #    # 如需数据库依赖取消
+    #   - mysql
+    #   - redis
